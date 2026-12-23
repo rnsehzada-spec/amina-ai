@@ -1,0 +1,6 @@
+{
+  "name": "AMINA AI",
+  "description": "Your Intelligent Personal Companion powered by Gemini AI with live voice conversations, Hindi/English/Hinglish support, real-time web search, image understanding, tasks, reminders, and cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

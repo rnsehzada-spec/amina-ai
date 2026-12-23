@@ -1,0 +1,149 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Personalized AMINA AI preferences and settings scoped to a single authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Preferred user name for greetings" },
+        "customGreeting": { "type": "string", "description": "Optional custom greeting message" },
+        "language": { "type": "string", "enum": ["AUTO", "ENGLISH", "HINDI", "HINGLISH"] },
+        "themeMode": { "type": "string", "enum": ["DARK", "LIGHT", "SYSTEM"] },
+        "voiceName": { "type": "string", "description": "Selected Android TTS voice identifier" },
+        "speechRate": { "type": "number", "description": "Speech rate between 0.5 and 2.0" },
+        "speechPitch": { "type": "number", "description": "Speech pitch between 0.5 and 2.0" },
+        "autoSpeak": { "type": "boolean", "description": "Read AI responses aloud automatically" },
+        "continuousVoice": { "type": "boolean", "description": "Resume listening after TTS finishes" },
+        "wakeWordEnabled": { "type": "boolean", "description": "Whether Hey AMINA foreground service is enabled" },
+        "weatherCity": { "type": "string", "description": "City name used for weather fallback/override" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "language", "themeMode", "speechRate", "speechPitch", "autoSpeak", "continuousVoice", "wakeWordEnabled", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Saved AI conversation metadata for the user's chat history.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "mode": { "type": "string", "enum": ["AUTO", "SEARCH", "CODING", "RESEARCH", "VISION", "VOICE"] },
+        "lastMessagePreview": { "type": "string" },
+        "messageCount": { "type": "integer" },
+        "pinned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "mode", "lastMessagePreview", "messageCount", "pinned", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual turn within a saved conversation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string" },
+        "mode": { "type": "string", "enum": ["AUTO", "SEARCH", "CODING", "RESEARCH", "VISION", "VOICE"] },
+        "sources": { "type": "array", "description": "Bounded list of web search source maps with title and uri" },
+        "hasImage": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "text", "mode", "hasImage", "createdAt"]
+    },
+    "TaskItem": {
+      "title": "TaskItem",
+      "description": "User daily task record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "notes": { "type": "string" },
+        "priority": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] },
+        "category": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "dueDateMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "priority", "category", "completed", "createdAt", "updatedAt"]
+    },
+    "ReminderItem": {
+      "title": "ReminderItem",
+      "description": "Scheduled notification reminder record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "notes": { "type": "string" },
+        "triggerAtMs": { "type": "integer" },
+        "notificationId": { "type": "integer" },
+        "enabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "triggerAtMs", "notificationId", "enabled", "createdAt", "updatedAt"]
+    },
+    "MemoryItem": {
+      "title": "MemoryItem",
+      "description": "User-approved preference or personal fact AMINA remembers.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fact": { "type": "string" },
+        "category": { "type": "string" },
+        "approved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fact", "category", "approved", "createdAt", "updatedAt"]
+    },
+    "SavedNote": {
+      "title": "SavedNote",
+      "description": "Saved AI response, research summary, or code snippet in Library.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "tag": { "type": "string" },
+        "sources": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "content", "tag", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "User profile and personalized AMINA AI settings"
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "Conversation" },
+      "description": "Saved AI conversation threads"
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "ChatMessage" },
+      "description": "Messages inside a saved conversation"
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "TaskItem" },
+      "description": "User daily tasks"
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": { "$ref": "ReminderItem" },
+      "description": "Scheduled notification reminders"
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "MemoryItem" },
+      "description": "User-approved AI preference memories"
+    },
+    "/users/{userId}/savedNotes/{noteId}": {
+      "schema": { "$ref": "SavedNote" },
+      "description": "Saved AI answers and research notes"
+    }
+  }
+}

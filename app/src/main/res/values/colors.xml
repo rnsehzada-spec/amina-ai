@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="amina_obsidian">#FF030612</color>
+    <color name="amina_midnight">#FF080E21</color>
+    <color name="amina_cyan">#FF00E5FF</color>
+    <color name="amina_blue">#FF2979FF</color>
+    <color name="amina_purple">#FF8B5CF6</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>
